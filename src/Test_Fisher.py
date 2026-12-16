@@ -57,7 +57,7 @@ def get_q(file,path):
 	
 	tmpR=open("%s_tmp.R" % file,"w")
 	tmpR.write("setwd(%r)\n" % ("%s"  % path))
-	tmpR.write("source(%r)\n" % "~/Desktop/Github/GO-term-enrichment/qvalue.R")
+	tmpR.write("source(%r)\n" % os.path.join(os.path.dirname(os.path.abspath(__file__)), "qvalue.R"))
 	tmpR.write("test<-read.table(%r,header=F)\n" % ("%s" % file))
 	tmpR.write("Q<-qvalue(test$V7,pi0.method=%r,lambda=0)\n" % "bootstrap")
 	tmpR.write("q<-Q$qvalue\n")
@@ -77,7 +77,6 @@ if __name__ == '__main__':
 	
 	import os,sys
 	#sys.path.append("/mnt/home/seddonal/scripts/6_motif_mapping")
-	sys.path.append("~/Desktop/Github/GO-term-enrichment")
 	from fisher import FisherExactTest
 	
 	if len(sys.argv)<3:
